@@ -1,0 +1,248 @@
+@use '../../styles/variables.scss' as *;
+
+.contactSection {
+  background-color: $bg-color;
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 4.5rem;
+  align-items: flex-start;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+/* ===================== */
+/* LEFT: CONTACT INFO    */
+/* ===================== */
+.contactInfo {
+  .tagline {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: $secondary-color;
+    margin-bottom: 0.85rem;
+    background: $secondary-light;
+    padding: 0.4rem 1.1rem;
+    border-radius: $radius-full;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.65rem);
+    color: $primary-color;
+    margin-bottom: 1.1rem;
+    line-height: 1.2;
+  }
+
+  .intro {
+    font-size: 0.975rem;
+    color: $muted-text-color;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+}
+
+.infoCards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  background-color: $light-bg-color;
+  border-radius: $radius-md;
+  border-left: 3px solid $secondary-color;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: #FFFFFF;
+    box-shadow: $shadow-card;
+    transform: translateX(3px);
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-sm;
+    background-color: #FFFFFF;
+    color: $primary-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: $shadow-sm;
+    flex-shrink: 0;
+    border: 1px solid $border-color;
+  }
+
+  .text {
+    h4 {
+      font-size: 0.95rem;
+      color: $primary-color;
+      margin-bottom: 0.2rem;
+      font-weight: 600;
+    }
+
+    span {
+      font-size: 0.875rem;
+      color: $muted-text-color;
+      line-height: 1.5;
+      display: block;
+    }
+  }
+}
+
+/* ===================== */
+/* RIGHT: FORM CARD      */
+/* ===================== */
+.formCard {
+  background-color: #FFFFFF;
+  padding: 2.75rem;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  border: 1px solid $border-color;
+  position: sticky;
+  top: 100px; // Stick while scrolling past contact info
+
+  @include tablet {
+    position: static;
+  }
+
+  @include mobile {
+    padding: 2rem 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.65rem;
+    color: $primary-color;
+    margin-bottom: 0.4rem;
+  }
+
+  .subText {
+    font-size: 0.9rem;
+    color: $muted-text-color;
+    margin-bottom: 1.75rem;
+    line-height: 1.6;
+  }
+}
+
+/* Form Grid - 2 col on desktop */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  &.fullWidth {
+    grid-column: span 2;
+
+    @include mobile {
+      grid-column: span 1;
+    }
+  }
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: $primary-color;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 0.825rem 1rem;
+    font-family: $font-body;
+    font-size: 0.925rem;
+    border: 1.5px solid $border-color;
+    border-radius: $radius-sm;
+    background-color: $light-bg-color;
+    color: $text-color;
+    transition: all $transition-fast;
+    appearance: none;
+    -webkit-appearance: none;
+
+    &::placeholder {
+      color: rgba(102, 102, 102, 0.55);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $secondary-color;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+    }
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  padding: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+/* Success State */
+.successBox {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background-color: $light-bg-color;
+  border-radius: $radius-md;
+  border: 2px solid rgba(212, 175, 55, 0.5);
+
+  svg {
+    color: $secondary-color;
+    margin: 0 auto 1.25rem;
+    display: block;
+  }
+
+  h4 {
+    font-size: 1.5rem;
+    color: $primary-color;
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: $muted-text-color;
+    max-width: 420px;
+    margin: 0 auto 1.75rem;
+    line-height: 1.65;
+  }
+}

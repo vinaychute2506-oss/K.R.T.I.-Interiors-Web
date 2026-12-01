@@ -1,0 +1,118 @@
+@use '../../styles/variables.scss' as *;
+
+.testimonialsSection {
+  background-color: $light-bg-color;
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+}
+
+.card {
+  background-color: #FFFFFF;
+  padding: 2.5rem 2.25rem;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid $secondary-color;
+  transition: all $transition-normal;
+  position: relative;
+  overflow: hidden;
+
+  // Subtle background gold glow on hover
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: -30px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.09) 0%, transparent 70%);
+    transition: opacity $transition-normal;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-card-hover;
+    border-top-color: $primary-color;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  .quoteHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1.35rem;
+
+    .quoteIconWrap {
+      color: rgba(212, 175, 55, 0.28);
+      line-height: 1;
+    }
+
+    .stars {
+      display: flex;
+      gap: 0.2rem;
+    }
+  }
+
+  .quoteText {
+    font-size: 0.975rem;
+    color: $text-color;
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 1.75rem;
+    flex-grow: 1;
+  }
+
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    border-top: 1px solid $border-color;
+    padding-top: 1.25rem;
+    margin-top: auto;
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: $radius-full;
+      object-fit: cover;
+      border: 2px solid rgba(212, 175, 55, 0.5);
+      flex-shrink: 0;
+    }
+
+    .info {
+      h4 {
+        font-size: 1rem;
+        color: $primary-color;
+        margin-bottom: 0.1rem;
+        font-weight: 600;
+      }
+
+      span {
+        font-size: 0.82rem;
+        color: $muted-text-color;
+        font-family: $font-body;
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+@import '../../styles/variables';
+
+.sponsorsSection {
+  padding: 80px 0;
+  background-color: $light-bg-color;
+  overflow: hidden;
+  border-top: 1px solid $border-color;
+}
+
+.marqueeContainer {
+  margin-top: 60px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  
+  // Gradient mask for fading edges
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 150px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  &::before {
+    left: 0;
+    background: linear-gradient(to right, $light-bg-color, transparent);
+  }
+  
+  &::after {
+    right: 0;
+    background: linear-gradient(to left, $light-bg-color, transparent);
+  }
+
+  @include mobile {
+    &::before, &::after {
+      width: 50px;
+    }
+  }
+}
+
+.marquee {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  width: max-content;
+  animation: scrollMarquee 40s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+.sponsorItem {
+  width: 160px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: grayscale(100%) opacity(0.5);
+  transition: all $transition-normal;
+  cursor: pointer;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  &:hover {
+    filter: grayscale(0%) opacity(1);
+    transform: scale(1.05);
+  }
+
+  @include mobile {
+    width: 120px;
+    height: 60px;
+  }
+}
+
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-100% / 3)); // Moves exactly 1 set of the 3 cloned sets
+  }
+}

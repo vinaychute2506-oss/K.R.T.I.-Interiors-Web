@@ -1,0 +1,272 @@
+@use '../../styles/variables.scss' as *;
+
+.footer {
+  background-color: $primary-dark;
+  color: rgba(255, 255, 255, 0.82);
+  padding: 5.5rem 0 0;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+  position: relative;
+  overflow: hidden;
+
+  // Subtle background texture
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1fr 1.3fr;
+  gap: 3.5rem;
+  margin-bottom: 4.5rem;
+  position: relative;
+  z-index: 2;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 2.5rem;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ===================== */
+/* BRAND COLUMN          */
+/* ===================== */
+.brandCol {
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    margin-bottom: 1.4rem;
+
+    .logoIcon {
+      width: 44px;
+      height: 44px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 2px solid rgba(212, 175, 55, 0.45);
+      border-radius: $radius-sm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $secondary-color;
+      font-family: $font-heading;
+      font-size: 1.35rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .logoContent {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logoText {
+      font-family: $font-heading;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 2.5px;
+      line-height: 1;
+    }
+
+    .logoSub {
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.55);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+  }
+
+  .aboutText {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.62);
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+    max-width: 310px;
+  }
+
+  .socials {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    a {
+      width: 38px;
+      height: 38px;
+      border-radius: $radius-full;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.75);
+      transition: all $transition-fast;
+
+      &:hover {
+        background: $secondary-color;
+        border-color: $secondary-color;
+        color: #FFFFFF;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(212, 175, 55, 0.3);
+      }
+    }
+  }
+}
+
+/* ===================== */
+/* LINK COLUMNS          */
+/* ===================== */
+.linkCol {
+  h4 {
+    font-family: $font-heading;
+    font-size: 1.1rem;
+    color: #FFFFFF;
+    margin-bottom: 1.35rem;
+    position: relative;
+    padding-bottom: 0.65rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 28px;
+      height: 2px;
+      background: $secondary-color;
+      border-radius: $radius-full;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+
+    li a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.62);
+      transition: all $transition-fast;
+
+      svg {
+        opacity: 0;
+        transition: all $transition-fast;
+        color: $secondary-color;
+        flex-shrink: 0;
+      }
+
+      &:hover {
+        color: $secondary-color;
+        padding-left: 2px;
+
+        svg {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+/* ===================== */
+/* CONTACT COLUMN        */
+/* ===================== */
+.contactCol {
+  h4 {
+    font-family: $font-heading;
+    font-size: 1.1rem;
+    color: #FFFFFF;
+    margin-bottom: 1.35rem;
+    position: relative;
+    padding-bottom: 0.65rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 28px;
+      height: 2px;
+      background: $secondary-color;
+      border-radius: $radius-full;
+    }
+  }
+
+  .contactList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.55;
+
+      svg {
+        color: $secondary-color;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+/* ===================== */
+/* BOTTOM BAR            */
+/* ===================== */
+.bottomBar {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.75rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.42);
+  position: relative;
+  z-index: 2;
+
+  @include mobile {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .links {
+    display: flex;
+    gap: 2rem;
+
+    @include mobile {
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    a {
+      color: rgba(255, 255, 255, 0.42);
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $secondary-color;
+      }
+    }
+  }
+}

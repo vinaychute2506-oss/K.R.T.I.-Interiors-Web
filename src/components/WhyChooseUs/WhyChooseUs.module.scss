@@ -1,0 +1,108 @@
+@use '../../styles/variables.scss' as *;
+
+.whySection {
+  background-color: $light-bg-color;
+  position: relative;
+
+  // Subtle top decorative border
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, $secondary-color, $accent-color);
+    border-radius: $radius-full;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.card {
+  background-color: #FFFFFF;
+  padding: 2.5rem 2rem;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+  transition: all $transition-normal;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+
+  // Corner gold gradient accent
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+    transition: opacity $transition-normal;
+    opacity: 0;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow-card-hover;
+    border-color: rgba(212, 175, 55, 0.35);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .iconCircle {
+      background-color: $primary-color;
+      color: $secondary-color;
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(27, 54, 93, 0.2);
+    }
+
+    h3 {
+      color: $secondary-color;
+    }
+  }
+
+  .iconCircle {
+    width: 60px;
+    height: 60px;
+    border-radius: $radius-full;
+    background-color: rgba(212, 175, 55, 0.1);
+    color: $primary-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.35rem;
+    transition: all $transition-normal;
+    border: 1.5px solid rgba(212, 175, 55, 0.25);
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    color: $primary-color;
+    margin-bottom: 0.65rem;
+    font-weight: 600;
+    transition: color $transition-fast;
+  }
+
+  p {
+    font-size: 0.915rem;
+    color: $muted-text-color;
+    line-height: 1.7;
+  }
+}

@@ -1,0 +1,250 @@
+@use '../../styles/variables.scss' as *;
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+
+  @include mobile {
+    background-attachment: scroll; // Fix parallax on mobile
+  }
+
+  // Dark gradient overlay
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(18, 36, 63, 0.9) 0%,
+      rgba(27, 54, 93, 0.78) 45%,
+      rgba(0, 0, 0, 0.6) 100%
+    );
+    z-index: 1;
+  }
+
+  // Subtle decorative gold corner accent
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.12) 0%, transparent 65%);
+    z-index: 1;
+    pointer-events: none;
+
+    @include mobile {
+      width: 280px;
+      height: 280px;
+    }
+  }
+}
+
+// Center content block
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 1000px;
+  width: 100%;
+  padding: 8rem 2.5rem 12rem; // Generous vertical spacing, bottom room for stats bar
+
+  @include tablet {
+    padding: 8rem 2rem 10rem;
+  }
+
+  @include mobile {
+    padding: 7rem 1.25rem 3rem;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  padding: 0.55rem 1.35rem;
+  border-radius: $radius-full;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: $secondary-color;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(8px);
+}
+
+.title {
+  font-family: $font-heading;
+  font-size: clamp(2.85rem, 6.5vw, 5rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.12;
+  margin-bottom: 1.35rem;
+  letter-spacing: -0.015em;
+
+  span {
+    color: $secondary-color;
+    font-style: italic;
+    font-weight: 600;
+    display: block; // Force new line for visual emphasis
+
+    @include mobile {
+      display: inline;
+    }
+  }
+}
+
+.subtitle {
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 680px;
+  margin: 0 auto 3rem;
+  letter-spacing: 2.5px;
+  font-family: $font-body;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+
+  &::before, &::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: rgba(212, 175, 55, 0.5);
+  }
+
+  span {
+    color: $secondary-color;
+    font-size: 1.1rem;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+
+    > * {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+/* ===================== */
+/* STATS BAR             */
+/* ===================== */
+.statsBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  background: rgba(18, 36, 63, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 2rem 0;
+
+  @include mobile {
+    position: relative;
+    margin-top: 3rem;
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: center;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  justify-content: center;
+  padding: 0 1.5rem;
+  position: relative;
+
+  // Separator between stats
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 55px;
+    background: rgba(212, 175, 55, 0.25);
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  @include mobile {
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: center;
+    padding: 0;
+  }
+
+  .statNumber {
+    font-family: $font-heading;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: $secondary-color;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .statInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .statLabel {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+
+  .statSub {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.58);
+    line-height: 1.3;
+  }
+}

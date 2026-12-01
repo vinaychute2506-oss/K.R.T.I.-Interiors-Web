@@ -1,0 +1,170 @@
+@use '../../styles/variables.scss' as *;
+
+.processSection {
+  background-color: $bg-color;
+  position: relative;
+}
+
+/* ===================== */
+/* TIMELINE (Desktop)    */
+/* ===================== */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  position: relative;
+  align-items: flex-start;
+
+  // Top connecting line spanning all steps
+  &::before {
+    content: '';
+    position: absolute;
+    top: 29px; // Center of the icon circle (60px tall / 2 = 30, minus border = 29)
+    left: calc(60px / 2); // half icon width
+    right: calc(60px / 2);
+    height: 2px;
+    background: linear-gradient(90deg, $secondary-color 0%, rgba(212, 175, 55, 0.2) 100%);
+    z-index: 0;
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 2.5rem;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 0;
+    position: relative;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+/* ===================== */
+/* EACH STEP             */
+/* ===================== */
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 0.75rem;
+
+  @include tablet {
+    align-items: flex-start;
+    text-align: left;
+    padding: 0;
+  }
+
+  @include mobile {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 0 0 2.5rem 0;
+    text-align: left;
+
+    // Vertical connecting line for mobile
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 60px;
+      left: 29px;
+      width: 2px;
+      height: calc(100% - 30px);
+      background: linear-gradient(to bottom, $secondary-color, rgba(212, 175, 55, 0.15));
+    }
+  }
+
+  &:hover {
+    .iconBox {
+      background-color: $primary-color;
+      color: $secondary-color;
+      border-color: $primary-color;
+      transform: scale(1.08);
+      box-shadow: 0 8px 24px rgba(27, 54, 93, 0.2);
+    }
+    .stepNum {
+      color: $secondary-color;
+    }
+  }
+}
+
+.stepHeader {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+
+  @include tablet {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @include mobile {
+    flex-shrink: 0;
+    margin-bottom: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .iconBox {
+    width: 58px;
+    height: 58px;
+    border-radius: $radius-full;
+    background-color: #FFFFFF;
+    border: 2px solid $secondary-color;
+    color: $primary-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: $shadow-sm;
+    transition: all $transition-normal;
+    flex-shrink: 0;
+  }
+
+  .stepNum {
+    font-family: $font-heading;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $secondary-color;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color $transition-fast;
+
+    @include tablet {
+      font-size: 1.4rem;
+    }
+
+    @include mobile {
+      font-size: 0.72rem;
+    }
+  }
+}
+
+.stepBody {
+  h3 {
+    font-size: 1.1rem;
+    color: $primary-color;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: $muted-text-color;
+    line-height: 1.65;
+  }
+}
