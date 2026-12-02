@@ -1,0 +1,246 @@
+@use '../../styles/variables.scss' as *;
+
+.analyticsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.filterCard {
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  padding: 1.25rem 1.4rem;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.filterInputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 145px;
+
+  label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: $primary-color;
+  }
+
+  input,
+  select {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    font-family: $font-body;
+    font-size: 0.86rem;
+    color: $text-color;
+    background: #FFFFFF;
+
+    &:focus {
+      outline: none;
+      border-color: $secondary-color;
+    }
+  }
+}
+
+.exportActions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kpiCard {
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  padding: 1.15rem 1.2rem;
+  box-shadow: $shadow-sm;
+
+  &.highlight {
+    border-top: 3px solid $secondary-color;
+  }
+
+  .kpiLabel {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    font-weight: 600;
+    color: $muted-text-color;
+    margin-bottom: 0.35rem;
+  }
+
+  .kpiValue {
+    font-family: $font-heading;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: $primary-color;
+    line-height: 1.1;
+  }
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartCard {
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  padding: 1.4rem;
+  box-shadow: $shadow-sm;
+
+  h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .chartSub {
+    font-size: 0.82rem;
+    color: $muted-text-color;
+    margin-bottom: 1.2rem;
+  }
+}
+
+.barList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.barRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.barHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: $text-color;
+}
+
+.barTrack {
+  height: 10px;
+  border-radius: $radius-full;
+  background: $light-bg-color;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: $radius-full;
+  background: linear-gradient(90deg, $primary-color 0%, $secondary-color 100%);
+  transition: width $transition-normal;
+}
+
+.reportCard {
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  border: 1px solid $border-gold;
+  padding: 1.4rem;
+  box-shadow: $shadow-sm;
+
+  .reportHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .statusPill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: $radius-full;
+    background: $secondary-light;
+    color: $primary-color;
+    border: 1px solid $border-gold;
+  }
+}
+
+.reportGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.reportMetric {
+  background: $light-bg-color;
+  border-radius: $radius-sm;
+  padding: 0.9rem;
+
+  span {
+    display: block;
+    font-size: 0.76rem;
+    color: $muted-text-color;
+    margin-bottom: 0.25rem;
+  }
+
+  strong {
+    font-size: 1.25rem;
+    color: $primary-color;
+  }
+}
+
+.stateBox {
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: $muted-text-color;
+}
+
+.errorBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: $radius-sm;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  font-size: 0.88rem;
+}

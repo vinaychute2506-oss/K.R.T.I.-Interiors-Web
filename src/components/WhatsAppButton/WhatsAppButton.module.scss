@@ -1,0 +1,43 @@
+@use '../../styles/variables.scss' as *;
+
+.whatsappFloat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: $radius-full;
+  background-color: $primary-color;
+  color: #FFFFFF;
+  border: 1px solid $secondary-color;
+  box-shadow: $shadow-lg;
+  font-family: $font-body;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform $transition-fast, background-color $transition-fast, box-shadow $transition-fast;
+
+  svg {
+    color: $secondary-color;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    background-color: $primary-dark;
+    box-shadow: $shadow-gold;
+  }
+
+  @include mobile {
+    right: 16px;
+    bottom: 16px;
+    padding: 0.85rem;
+
+    .label {
+      display: none;
+    }
+  }
+}

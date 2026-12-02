@@ -42,8 +42,10 @@ export async function submitLead({
     throw new Error('Invalid inquiry type.');
   }
 
+  const leadId = crypto.randomUUID();
   const { error } = await client.from('leads').insert([
     {
+      id: leadId,
       full_name: cleanName,
       email: cleanEmail,
       phone: cleanPhone,
@@ -57,6 +59,11 @@ export async function submitLead({
 
   if (error) {
     throw new Error(error.message || 'Failed to submit enquiry. Please try again.');
+  }
+
+  // Email notifications remain safely disabled until Phase 6A (Resend + Edge Function) is activated
+  if (import.meta.env?.VITE_ENABLE_EMAIL_NOTIFICATIONS === 'true') {
+    client.functions.invoke('notify-enquiry', { body: { leadId } }).catch(() => {});
   }
 }
 

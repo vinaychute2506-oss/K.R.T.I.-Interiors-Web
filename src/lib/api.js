@@ -1,3 +1,5 @@
+import { fetchPublishedProjects, fetchPublishedProjectBySlug } from './portfolioApi';
+
 export const SITE_SETTINGS = {
   title: "K.R.T.I. Interior & Turnkey Contracting Co.",
   description: "Premier interior contracting and bespoke architectural firm. Residential luxury, corporate offices, and complete turnkey execution with guaranteed milestone delivery.",
@@ -166,12 +168,25 @@ export async function getHomePage() {
 }
 
 export async function getProjects(limit = null) {
-  if (limit) return PROJECTS.slice(0, limit);
-  return PROJECTS;
+  const dbProjects = await fetchPublishedProjects();
+  const source = dbProjects.length > 0
+    ? dbProjects
+    : PROJECTS.map(p => ({ ...p, isConcept: true }));
+  if (limit) return source.slice(0, limit);
+  return source;
 }
 
 export async function getProjectBySlug(slug) {
-  return PROJECTS.find(p => p.slug === slug) || null;
+  const dbProject = await fetchPublishedProjectBySlug(slug);
+  if (dbProject) return dbProject;
+
+  // Fallback to local concept portfolio only when DB has no published projects
+  const dbProjects = await fetchPublishedProjects();
+  if (dbProjects.length === 0) {
+    const local = PROJECTS.find(p => p.slug === slug);
+    return local ? { ...local, isConcept: true } : null;
+  }
+  return null;
 }
 
 export async function getServices() {

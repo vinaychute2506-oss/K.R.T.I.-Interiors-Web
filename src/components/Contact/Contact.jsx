@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import styles from './Contact.module.scss';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, MessageCircle } from 'lucide-react';
 import { submitLead } from '../../lib/leadsApi';
+import { buildWhatsAppUrl, IS_WHATSAPP_CONFIGURED } from '../../lib/whatsapp';
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -97,6 +98,21 @@ const Contact = () => {
               </div>
             </div>
           </div>
+
+          {IS_WHATSAPP_CONFIGURED && (
+            <div style={{ marginTop: '1.5rem' }}>
+              <a
+                href={buildWhatsAppUrl('Hello K.R.T.I. Interiors, I would like to schedule a consultation or request a BOQ estimate.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+                style={{ color: '#1B365D', borderColor: '#1B365D', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              >
+                <MessageCircle size={18} />
+                <span>Chat Directly on WhatsApp</span>
+              </a>
+            </div>
+          )}
         </div>
 
         {/* RIGHT: Inquiry Form */}

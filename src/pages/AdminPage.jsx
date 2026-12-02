@@ -7,8 +7,15 @@ import {
   Search,
   AlertCircle,
   Phone,
-  Mail
+  Mail,
+  MessageCircle,
+  Briefcase,
+  Inbox,
+  BarChart3
 } from 'lucide-react';
+import { buildLeadWhatsAppUrl } from '../lib/whatsapp';
+import AdminPortfolio from '../components/AdminPortfolio/AdminPortfolio';
+import AdminAnalytics from '../components/AdminAnalytics/AdminAnalytics';
 import {
   LEAD_STATUSES,
   getAdminSession,
@@ -17,6 +24,7 @@ import {
   fetchLeads,
   updateLeadStatus
 } from '../lib/leadsApi';
+import { supabase } from '../lib/supabase';
 
 const AdminPage = () => {
   const [session, setSession] = useState(null);
@@ -32,6 +40,7 @@ const AdminPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [updatingId, setUpdatingId] = useState(null);
+  const [activeTab, setActiveTab] = useState('enquiries');
 
   const loadLeads = useCallback(async () => {
     setLeadsLoading(true);
@@ -55,6 +64,15 @@ const AdminPage = () => {
         }
       })
       .finally(() => setAuthChecking(false));
+
+    if (!supabase) return undefined;
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (!nextSession) {
+        setSession(null);
+        setLeads([]);
+      }
+    });
+    return () => subscription.unsubscribe();
   }, [loadLeads]);
 
   const handleLogin = async (e) => {
@@ -198,6 +216,33 @@ const AdminPage = () => {
           <div className={styles.headerActions}>
             <button
               type="button"
+              className={`${styles.filterPill} ${activeTab === 'enquiries' ? styles.active : ''}`}
+              onClick={() => setActiveTab('enquiries')}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <Inbox size={15} />
+              <span>Enquiries</span>
+            </button>
+            <button
+              type="button"
+              className={`${styles.filterPill} ${activeTab === 'portfolio' ? styles.active : ''}`}
+              onClick={() => setActiveTab('portfolio')}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <Briefcase size={15} />
+              <span>Portfolio</span>
+            </button>
+            <button
+              type="button"
+              className={`${styles.filterPill} ${activeTab === 'analytics' ? styles.active : ''}`}
+              onClick={() => setActiveTab('analytics')}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <BarChart3 size={15} />
+              <span>Analytics</span>
+            </button>
+            <button
+              type="button"
               className="btn btn-outline"
               onClick={loadLeads}
               disabled={leadsLoading}
@@ -213,7 +258,13 @@ const AdminPage = () => {
           </div>
         </div>
 
-        {/* Summary KPI Cards */}
+        {activeTab === 'portfolio' ? (
+          <AdminPortfolio />
+        ) : activeTab === 'analytics' ? (
+          <AdminAnalytics />
+        ) : (
+          <>
+            {/* Summary KPI Cards */}
         <div className={styles.statsGrid}>
           <div className={`${styles.statCard} ${styles.goldAccent}`}>
             <div className={styles.statLabel}>Total Enquiries</div>
@@ -305,9 +356,31 @@ const AdminPage = () => {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
                         <Mail size={13} /> <span>{lead.email}</span>
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#666' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#666', marginBottom: '6px' }}>
                         <Phone size={13} /> <span>{lead.phone}</span>
                       </div>
+                      {buildLeadWhatsAppUrl(lead) && (
+                        <a
+                          href={buildLeadWhatsAppUrl(lead)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            fontSize: '0.78rem',
+                            fontWeight: 600,
+                            color: '#1B365D',
+                            padding: '3px 8px',
+                            borderRadius: '4px',
+                            backgroundColor: '#FBF7ED',
+                            border: '1px solid rgba(212, 175, 55, 0.35)'
+                          }}
+                        >
+                          <MessageCircle size={12} />
+                          <span>WhatsApp</span>
+                        </a>
+                      )}
                     </td>
                     <td>
                       <span className={styles.typeBadge}>{lead.inquiry_type}</span>
@@ -347,6 +420,8 @@ const AdminPage = () => {
             </table>
           )}
         </div>
+          </>
+        )}
       </div>
     </section>
   );

@@ -51,7 +51,9 @@ const ProjectsPage = () => {
                 </div>
               </div>
               <div className={styles.cardInfo}>
-                <span className={styles.category}>{project.category}</span>
+                <span className={styles.category}>
+                  {project.category}{project.isConcept ? ' • Concept Visual' : ''}
+                </span>
                 <h3 className={styles.title}>{project.title}</h3>
               </div>
             </Link>

@@ -52,7 +52,9 @@ const Projects = () => {
                 loading="lazy"
               />
               <div className={styles.overlay}>
-                <span className={styles.categoryBadge}>{project.category}</span>
+                <span className={styles.categoryBadge}>
+                  {project.category}{project.isConcept ? ' • Concept' : ''}
+                </span>
                 <div className={styles.details}>
                   <h3>{project.title}</h3>
                   <div className={styles.location}>

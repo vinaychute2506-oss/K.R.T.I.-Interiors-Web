@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import ConsultationModal from './components/ConsultationModal/ConsultationModal';
+import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton';
 
 import Home from './pages/Home';
 import AboutPage from './pages/AboutPage';
@@ -63,6 +64,7 @@ function App() {
           onClose={handleCloseModal} 
           initialService={modalService} 
         />
+        <WhatsAppButton />
       </div>
     </Router>
   );
