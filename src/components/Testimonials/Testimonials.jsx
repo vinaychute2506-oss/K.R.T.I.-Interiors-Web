@@ -2,6 +2,7 @@ import React from 'react';
 import styles from './Testimonials.module.scss';
 import { Star, Quote } from 'lucide-react';
 
+// DEMO PLACEHOLDER — Replace with verified client testimonials and photos after client approval
 const testimonialsData = [
   {
     quote: "K.R.T.I. executed our 5,000 sq. ft. sea-facing duplex with absolute perfection. Their transparency with BOQ pricing and their adherence to our strict timeline was remarkable. Truly premier turnkey contractors.",
@@ -28,7 +29,7 @@ const Testimonials = () => {
     <section id="testimonials" className={`section ${styles.testimonialsSection}`}>
       <div className="container">
         <div className="section-header">
-          <span className="tagline">Client Praise</span>
+          <span className="tagline">Client Praise • Sample Preview</span>
           <h2>Trusted by Discerning <span>Homeowners & Leaders</span></h2>
           <p>
             Read what our clients say about our contracting precision, design aesthetic, and post-handover commitment.

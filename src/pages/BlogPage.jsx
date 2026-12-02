@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getBlogPosts } from '../lib/api';
-import { ArrowRight, Calendar } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 import CTA from '../components/CTA/CTA';
 
 const BlogPage = () => {
@@ -22,7 +22,7 @@ const BlogPage = () => {
       <div className="container" style={{ paddingBottom: '80px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '32px' }}>
           {posts.map((post, idx) => (
-            <div key={idx} style={{ background: '#111', borderRadius: '12px', overflow: 'hidden', border: '1px solid #222', transition: 'transform 0.3s ease', cursor: 'pointer' }} onMouseOver={e => e.currentTarget.style.transform = 'translateY(-5px)'} onMouseOut={e => e.currentTarget.style.transform = 'translateY(0)'}>
+            <div key={idx} style={{ background: '#111', borderRadius: '12px', overflow: 'hidden', border: '1px solid #222', transition: 'transform 0.3s ease' }}>
               <div style={{ height: '220px', overflow: 'hidden' }}>
                 <img 
                   src={post.featuredImage} 
@@ -35,12 +35,12 @@ const BlogPage = () => {
                   <Calendar size={14} /> {post.date}
                 </div>
                 <h3 style={{ color: '#FFF', fontSize: '1.25rem', marginBottom: '16px', lineHeight: 1.4 }}>{post.title}</h3>
-                <p style={{ color: '#A0A0A0', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '24px' }}>
+                <p style={{ color: '#A0A0A0', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '20px' }}>
                   {post.excerpt}
                 </p>
-                <a href="#read-more" style={{ color: '#D4AF37', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', fontWeight: 600 }}>
-                  Read Article <ArrowRight size={16} />
-                </a>
+                <span style={{ color: '#D4AF37', display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: 500, letterSpacing: '0.04em', opacity: 0.9 }}>
+                  Editorial Preview
+                </span>
               </div>
             </div>
           ))}

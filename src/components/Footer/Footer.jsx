@@ -16,16 +16,17 @@ const Footer = () => {
         <div className={styles.grid}>
           {/* Brand Summary */}
           <div className={styles.brandCol}>
-            <a href="#home" className={styles.logo}>
+            <Link to="/" className={styles.logo}>
               <div className={styles.logoIcon}>K</div>
               <div className={styles.logoContent}>
                 <span className={styles.logoText}>K.R.T.I.</span>
                 <span className={styles.logoSub}>Interiors & Contracting</span>
               </div>
-            </a>
+            </Link>
             <p className={styles.aboutText}>
               Premier interior contracting and bespoke architectural firm. Residential luxury, corporate offices, and complete turnkey execution with guaranteed milestone delivery.
             </p>
+            {/* DEMO PLACEHOLDER — Replace social links with verified K.R.T.I. profiles after client approval */}
             <div className={styles.socials}>
               {/* Instagram */}
               <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
@@ -83,7 +84,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Details */}
+          {/* Contact Details — DEMO PLACEHOLDER: Replace with verified K.R.T.I. contact info after client approval */}
           <div className={styles.contactCol}>
             <h4>Corporate Headquarters</h4>
             <div className={styles.contactList}>
@@ -107,9 +108,9 @@ const Footer = () => {
         <div className={styles.bottomBar}>
           <p>© {new Date().getFullYear()} K.R.T.I. Interior & Turnkey Contracting Co. All rights reserved.</p>
           <div className={styles.links}>
-            <a href="#contact">Privacy Policy</a>
-            <a href="#contact">Contracting Terms</a>
-            <a href="#contact">Sitemap</a>
+            <Link to="/services">Services</Link>
+            <Link to="/projects">Portfolio</Link>
+            <Link to="/contact">Contact</Link>
           </div>
         </div>
       </div>

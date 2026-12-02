@@ -26,7 +26,7 @@ const Contact = () => {
     <section id="contact" className={`section ${styles.contactSection}`}>
       <div className={`container ${styles.grid}`}>
 
-        {/* LEFT: Contact Information */}
+        {/* LEFT: Contact Information — DEMO PLACEHOLDER: Replace with verified K.R.T.I. details after client approval */}
         <div className={styles.contactInfo}>
           <span className={styles.tagline}>Get in Touch</span>
           <h2>Let's Discuss Your <span>Architectural Vision</span></h2>
@@ -74,12 +74,12 @@ const Contact = () => {
           {submitted ? (
             <div className={styles.successBox}>
               <CheckCircle2 size={54} />
-              <h4>Consultation Request Received</h4>
+              <h4>Thank You! (Website Demo)</h4>
               <p>
-                Our senior project architect will review your brief and contact you within 24 business hours. We look forward to crafting your space.
+                This is a frontend website demo — no enquiry was sent or stored. Once approved for production, this form will route your project brief directly to our architects.
               </p>
               <button className="btn btn-primary" onClick={() => setSubmitted(false)}>
-                Submit Another Inquiry
+                Reset Demo Form
               </button>
             </div>
           ) : (

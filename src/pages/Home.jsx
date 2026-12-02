@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import Navbar from '../components/Navbar/Navbar';
+import React from 'react';
 import Hero from '../components/Hero/Hero';
 import About from '../components/About/About';
 import Services from '../components/Services/Services';
@@ -9,9 +8,6 @@ import Process from '../components/Process/Process';
 import Testimonials from '../components/Testimonials/Testimonials';
 import CTA from '../components/CTA/CTA';
 import Contact from '../components/Contact/Contact';
-import Footer from '../components/Footer/Footer';
-import ConsultationModal from '../components/ConsultationModal/ConsultationModal';
-
 import Sponsors from '../components/Sponsors/Sponsors';
 
 const Home = ({ onOpenModal }) => {
@@ -19,7 +15,7 @@ const Home = ({ onOpenModal }) => {
     <div className="home-page">
       <Hero onOpenModal={() => onOpenModal('Complete Interior & Turnkey Inquiry')} />
       <About />
-      <Services onOpenModal={onOpenModal} />
+      <Services />
       <Projects />
       <WhyChooseUs />
       <Process />

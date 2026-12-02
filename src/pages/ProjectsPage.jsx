@@ -18,14 +18,14 @@ const ProjectsPage = () => {
 
   return (
     <div className="page-container fade-in">
-      <div className="page-header" style={{ paddingTop: '120px', paddingBottom: '20px', textAlign: 'center' }}>
+      <div className="page-header" style={{ paddingTop: '140px', paddingBottom: '24px', textAlign: 'center' }}>
         <h1 className="heading-lg">Featured <span className="gold-text">Portfolio</span></h1>
         <p className="subtitle" style={{ maxWidth: '600px', margin: '0 auto' }}>
           Explore our signature executions across residential and commercial domains.
         </p>
       </div>
 
-      <section className={`${styles.projects} container`} style={{ paddingTop: '20px' }}>
+      <section className={`${styles.projects} container`} style={{ paddingTop: '20px', paddingBottom: '60px' }}>
         <div className={styles.filters} style={{ justifyContent: 'center' }}>
           {['All', 'Residential', 'Commercial', 'Turnkey'].map(cat => (
             <button 

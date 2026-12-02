@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { getProjectBySlug } from '../lib/api';
 import { ArrowLeft, MapPin, Calendar, User } from 'lucide-react';
 import CTA from '../components/CTA/CTA';

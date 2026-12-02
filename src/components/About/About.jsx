@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import styles from './About.module.scss';
 import { Target, Compass, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -73,10 +74,10 @@ const About = () => {
             </div>
           </div>
 
-          <a href="#services" className="btn btn-primary">
+          <Link to="/services" className="btn btn-primary">
             <span>Explore Our Expertise</span>
             <ArrowRight size={18} />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

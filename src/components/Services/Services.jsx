@@ -11,7 +11,7 @@ const iconMap = {
   Hammer: <Hammer size={26} />
 };
 
-const Services = ({ onOpenModal }) => {
+const Services = () => {
   const [services, setServices] = useState([]);
 
   useEffect(() => {

@@ -40,9 +40,9 @@ const ConsultationModal = ({ isOpen, onClose, initialService }) => {
         {submitted ? (
           <div className={styles.successBox}>
             <CheckCircle2 size={54} />
-            <h4>Consultation Request Sent</h4>
+            <h4>Thank You! (Website Demo)</h4>
             <p>
-              Our principal designer will review your inquiry regarding <strong>{formData.service}</strong> and contact you within 24 hours.
+              This is a frontend website demo — no enquiry was sent or stored. Your selected interest (<strong>{formData.service}</strong>) was captured locally for preview.
             </p>
             <button className="btn btn-primary" onClick={handleClose}>
               Done
