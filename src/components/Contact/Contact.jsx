@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import styles from './Contact.module.scss';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { submitLead } from '../../lib/leadsApi';
 
 const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -17,9 +20,36 @@ const Contact = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+    setErrorMsg('');
+    setIsSubmitting(true);
+
+    try {
+      await submitLead({
+        full_name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        service: formData.projectType,
+        budget: formData.budget,
+        message: formData.message,
+        inquiry_type: 'contact'
+      });
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        projectType: 'Turnkey Residential',
+        budget: 'To be discussed',
+        message: ''
+      });
+    } catch (err) {
+      setErrorMsg(err.message || 'Unable to submit enquiry. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -74,12 +104,12 @@ const Contact = () => {
           {submitted ? (
             <div className={styles.successBox}>
               <CheckCircle2 size={54} />
-              <h4>Thank You! (Website Demo)</h4>
+              <h4>Consultation Request Received</h4>
               <p>
-                This is a frontend website demo — no enquiry was sent or stored. Once approved for production, this form will route your project brief directly to our architects.
+                Thank you for reaching out. Your project brief has been saved, and our senior project architect will review it and contact you within 24 business hours.
               </p>
               <button className="btn btn-primary" onClick={() => setSubmitted(false)}>
-                Reset Demo Form
+                Submit Another Inquiry
               </button>
             </div>
           ) : (
@@ -88,6 +118,13 @@ const Contact = () => {
               <p className={styles.subText}>
                 Fill out the brief below to request a tailored BOQ estimation or site inspection.
               </p>
+
+              {errorMsg && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 14px', marginBottom: '16px', borderRadius: '8px', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', fontSize: '0.88rem' }}>
+                  <AlertCircle size={16} style={{ flexShrink: 0 }} />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
 
               <form onSubmit={handleSubmit}>
                 <div className={styles.formGrid}>
@@ -149,8 +186,8 @@ const Contact = () => {
                   </div>
                 </div>
 
-                <button type="submit" className={`btn btn-primary ${styles.submitBtn}`}>
-                  <span>Submit Consultation Request</span>
+                <button type="submit" disabled={isSubmitting} className={`btn btn-primary ${styles.submitBtn}`}>
+                  <span>{isSubmitting ? 'Submitting Request...' : 'Submit Consultation Request'}</span>
                   <Send size={17} />
                 </button>
               </form>

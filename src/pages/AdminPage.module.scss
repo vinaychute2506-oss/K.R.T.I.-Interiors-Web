@@ -1,0 +1,302 @@
+@use '../styles/variables.scss' as *;
+
+.adminPage {
+  min-height: 82vh;
+  padding: 130px 0 90px;
+  background-color: $light-bg-color;
+}
+
+.loginWrap {
+  max-width: 460px;
+  margin: 40px auto 0;
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  padding: 2.5rem;
+  box-shadow: $shadow-md;
+  border: 1px solid $border-color;
+
+  @include mobile {
+    padding: 1.75rem;
+  }
+}
+
+.loginHeader {
+  text-align: center;
+  margin-bottom: 1.75rem;
+
+  .shieldIcon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: $secondary-light;
+    border: 1px solid $border-gold;
+    color: $primary-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+}
+
+.formGroup {
+  margin-bottom: 1.15rem;
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: $primary-color;
+    margin-bottom: 0.45rem;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    font-family: $font-body;
+    font-size: 0.95rem;
+    color: $text-color;
+    transition: border-color $transition-fast;
+
+    &:focus {
+      outline: none;
+      border-color: $secondary-color;
+    }
+  }
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: $radius-sm;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  font-size: 0.86rem;
+  margin-bottom: 1.15rem;
+}
+
+.dashboardHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+
+  h1 {
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    margin-bottom: 0.3rem;
+  }
+
+  .userEmail {
+    font-size: 0.88rem;
+    color: $muted-text-color;
+  }
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.statCard {
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-sm;
+
+  .statLabel {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    color: $muted-text-color;
+    margin-bottom: 0.4rem;
+  }
+
+  .statValue {
+    font-family: $font-heading;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $primary-color;
+    line-height: 1.1;
+  }
+
+  &.goldAccent {
+    border-top: 3px solid $secondary-color;
+  }
+}
+
+.controlsBar {
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid $border-color;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  position: relative;
+  flex: 1 1 260px;
+
+  svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $muted-text-color;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.65rem 1rem 0.65rem 2.4rem;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    font-family: $font-body;
+    font-size: 0.9rem;
+
+    &:focus {
+      outline: none;
+      border-color: $secondary-color;
+    }
+  }
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filterPill {
+  padding: 0.45rem 0.9rem;
+  border-radius: $radius-full;
+  border: 1px solid $border-color;
+  background: #FFFFFF;
+  font-family: $font-body;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: $text-color;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $secondary-color;
+  }
+
+  &.active {
+    background: $primary-color;
+    color: #FFFFFF;
+    border-color: $primary-color;
+  }
+}
+
+.tableCard {
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-sm;
+  overflow-x: auto;
+}
+
+.leadsTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+
+  th {
+    text-align: left;
+    padding: 0.95rem 1.15rem;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: $primary-color;
+    background: $light-bg-color;
+    border-bottom: 1px solid $border-color;
+  }
+
+  td {
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid $border-color;
+    font-size: 0.9rem;
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.typeBadge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: $radius-full;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: $secondary-light;
+  color: $primary-color;
+  border: 1px solid $border-gold;
+}
+
+.statusSelect {
+  padding: 0.4rem 0.65rem;
+  border-radius: $radius-sm;
+  border: 1px solid $border-color;
+  font-family: $font-body;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: $primary-color;
+  background: #FFFFFF;
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+    border-color: $secondary-color;
+  }
+}
+
+.emptyState {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: $muted-text-color;
+}

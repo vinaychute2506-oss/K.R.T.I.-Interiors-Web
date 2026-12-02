@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import styles from './ConsultationModal.module.scss';
-import { X, Send, CheckCircle2 } from 'lucide-react';
+import { X, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { submitLead } from '../../lib/leadsApi';
 
 const ConsultationModal = ({ isOpen, onClose, initialService }) => {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [submittedService, setSubmittedService] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -20,13 +24,40 @@ const ConsultationModal = ({ isOpen, onClose, initialService }) => {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+    setErrorMsg('');
+    setIsSubmitting(true);
+
+    try {
+      await submitLead({
+        full_name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        service: formData.service,
+        message: formData.details,
+        inquiry_type: 'consultation'
+      });
+      setSubmittedService(formData.service);
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        service: initialService || 'Turnkey Solutions',
+        details: ''
+      });
+    } catch (err) {
+      setErrorMsg(err.message || 'Unable to submit consultation request. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleClose = () => {
     setSubmitted(false);
+    setErrorMsg('');
     onClose();
   };
 
@@ -40,9 +71,9 @@ const ConsultationModal = ({ isOpen, onClose, initialService }) => {
         {submitted ? (
           <div className={styles.successBox}>
             <CheckCircle2 size={54} />
-            <h4>Thank You! (Website Demo)</h4>
+            <h4>Consultation Request Sent</h4>
             <p>
-              This is a frontend website demo — no enquiry was sent or stored. Your selected interest (<strong>{formData.service}</strong>) was captured locally for preview.
+              Thank you! Your consultation request regarding <strong>{submittedService || formData.service}</strong> has been saved, and our principal designer will contact you within 24 hours.
             </p>
             <button className="btn btn-primary" onClick={handleClose}>
               Done
@@ -55,6 +86,13 @@ const ConsultationModal = ({ isOpen, onClose, initialService }) => {
             <p className={styles.subText}>
               Share your project requirements for <strong>{formData.service || 'Turnkey Contracting'}</strong>.
             </p>
+
+            {errorMsg && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 12px', marginBottom: '14px', borderRadius: '8px', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', color: '#991B1B', fontSize: '0.85rem' }}>
+                <AlertCircle size={16} style={{ flexShrink: 0 }} />
+                <span>{errorMsg}</span>
+              </div>
+            )}
 
             <form onSubmit={handleSubmit}>
               <div className={styles.formGrid}>
@@ -123,8 +161,8 @@ const ConsultationModal = ({ isOpen, onClose, initialService }) => {
                 </div>
               </div>
 
-              <button type="submit" className={`btn btn-primary ${styles.submitBtn}`}>
-                <span>Request Custom Quote</span>
+              <button type="submit" disabled={isSubmitting} className={`btn btn-primary ${styles.submitBtn}`}>
+                <span>{isSubmitting ? 'Submitting...' : 'Request Custom Quote'}</span>
                 <Send size={16} />
               </button>
             </form>

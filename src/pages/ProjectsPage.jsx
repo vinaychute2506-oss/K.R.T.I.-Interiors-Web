@@ -44,7 +44,7 @@ const ProjectsPage = () => {
               <div className={styles.imageWrapper}>
                 <img 
                   src={project.featuredImage || "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80"} 
-                  alt={project.title} 
+                  alt={`${project.title} — ${project.projectType} concept visual`} 
                 />
                 <div className={styles.overlay}>
                   <span>View Details</span>

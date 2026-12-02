@@ -47,7 +47,7 @@ const Projects = () => {
             <Link to={`/projects/${project.slug}`} key={idx} className={styles.card}>
               <img 
                 src={project.featuredImage || "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80"} 
-                alt={project.title} 
+                alt={`${project.title} — ${project.projectType} concept visual`} 
                 className={styles.image}
                 loading="lazy"
               />

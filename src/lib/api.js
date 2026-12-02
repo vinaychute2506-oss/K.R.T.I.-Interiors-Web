@@ -34,11 +34,12 @@ export const SERVICES = [
   }
 ];
 
+// CONCEPT IMAGERY & DEMO PORTFOLIO — Replace with verified K.R.T.I. project photography and details after client approval
 export const PROJECTS = [
   {
     title: "Vihaan Heart & Super Specialty Hospital",
     slug: "vihaan-heart-super-specialty-hospital",
-    featuredImage: "/images/vihaan-hospital-featured.jpg",
+    featuredImage: "/images/krti-healthcare-lobby.jpg",
     projectType: "Healthcare",
     category: "Commercial",
     content: "Vihaan Heart & Super Specialty Hospital was envisioned as a modern healthcare facility that combines advanced medical infrastructure with patient-centric design principles. Spanning over 42,000 square feet, the project focused on creating a welcoming and stress-free environment while maintaining the highest standards of functionality, hygiene, and operational efficiency.<br/><br/>The design strategy emphasized intuitive wayfinding, natural lighting, spacious waiting lounges, premium consultation areas, and highly optimized clinical spaces. Every department was carefully planned to ensure seamless movement of patients, staff, and medical equipment while enhancing the overall healthcare experience.<br/><br/>The project incorporates modern finishes, durable materials, antimicrobial surfaces, and energy-efficient systems to create a healthcare environment that is both aesthetically refined and operationally sustainable.",
@@ -57,7 +58,7 @@ export const PROJECTS = [
   {
     title: "Indiabulls Corporate Office",
     slug: "indiabulls-corporate-office",
-    featuredImage: "/images/indiabulls-office-featured.jpg",
+    featuredImage: "/images/krti-commercial-office.jpg",
     projectType: "Corporate Office",
     category: "Commercial",
     content: "The Indiabulls Corporate Office project was designed to reflect the company's strong market presence, professional culture, and future-focused business vision. Spanning over 25,000 square feet, the workspace was planned to balance executive sophistication, employee productivity, and collaborative work environments.<br/><br/>The design incorporates premium materials, modern workspace planning, ergonomic solutions, and technology-enabled meeting areas. Open workstations, executive cabins, conference rooms, breakout zones, and client-facing spaces were strategically designed to create an efficient, inspiring, and high-performance workplace.",
@@ -76,7 +77,7 @@ export const PROJECTS = [
   {
     title: "Aqua Retreat Falta, WB",
     slug: "aqua-retreat-falta-west-bengal",
-    featuredImage: "/images/aqua-retreat-featured.jpg",
+    featuredImage: "/images/krti-residential-resort.jpg",
     projectType: "Residential / Resort",
     category: "Residential",
     content: "Aqua Retreat is a premium hospitality destination designed to offer guests a serene escape from urban life while embracing the natural beauty of Falta, West Bengal. Spread across 20,000 square feet, the project combines contemporary resort aesthetics with nature-inspired design elements to create an immersive relaxation experience.<br/><br/>The development features luxurious guest accommodations, landscaped outdoor spaces, wellness zones, recreational amenities, dining facilities, and waterfront-inspired experiences. The design philosophy focused on blending architecture with the surrounding environment while delivering comfort, elegance, and memorable guest experiences.",
@@ -95,7 +96,7 @@ export const PROJECTS = [
   {
     title: "Teo Lounge & Bar",
     slug: "teo-lounge-bar-punjabi-bagh",
-    featuredImage: "/images/teo-lounge-featured.jpg",
+    featuredImage: "/images/krti-hospitality-lounge.jpg",
     projectType: "Hospitality",
     category: "Commercial",
     content: "Teo Lounge & Bar was conceptualized as a premium nightlife and hospitality destination that combines sophisticated interiors, immersive ambiance, and modern luxury. Spread across 25,000 square feet in the heart of Punjabi Bagh, the venue was designed to deliver a memorable experience through its distinctive atmosphere, curated lighting, and high-end finishes.<br/><br/>The project features multiple seating experiences, a signature bar, VIP lounges, private dining areas, live entertainment zones, and dynamic social spaces. Every aspect of the project was carefully crafted to maximize guest comfort, operational efficiency, and visual impact while reinforcing the brand's premium identity.",
