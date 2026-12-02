@@ -14,6 +14,7 @@ import ProjectDetailPage from './pages/ProjectDetailPage';
 import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
 import AdminPage from './pages/AdminPage';
+import ClientGuidePage from './pages/ClientGuidePage';
 import NotFoundPage from './pages/NotFoundPage';
 
 const ScrollToTop = () => {
@@ -54,6 +55,7 @@ function App() {
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/admin" element={<AdminPage />} />
+            <Route path="/client-guide" element={<ClientGuidePage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

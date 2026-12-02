@@ -1,0 +1,365 @@
+@use '../styles/variables.scss' as *;
+
+.guidePage {
+  background-color: $light-bg-color;
+  min-height: 100vh;
+}
+
+.heroBanner {
+  background: linear-gradient(135deg, $primary-dark 0%, $primary-color 65%, $primary-light 100%);
+  color: #FFFFFF;
+  padding: 135px 0 64px;
+  border-bottom: 3px solid $secondary-color;
+
+  @include mobile {
+    padding: 115px 0 44px;
+  }
+}
+
+.heroInner {
+  max-width: 860px;
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: $secondary-color;
+    margin-bottom: 0.85rem;
+  }
+
+  h1 {
+    color: #FFFFFF;
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    margin-bottom: 1rem;
+
+    span {
+      color: $secondary-color;
+      font-style: italic;
+    }
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.02rem;
+    max-width: 680px;
+    margin-bottom: 1.75rem;
+  }
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+
+  a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0.35rem 0.75rem;
+    border-radius: $radius-full;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+
+    &:hover {
+      background: rgba(212, 175, 55, 0.18);
+      color: #FFFFFF;
+    }
+  }
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 2rem;
+  padding: 48px 0 90px;
+  align-items: start;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    padding: 28px 0 70px;
+  }
+}
+
+.tocDesktop {
+  position: sticky;
+  top: 100px;
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-sm;
+  padding: 1.35rem;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+
+  @include tablet {
+    display: none;
+  }
+
+  h2 {
+    font-size: 1.05rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid $border-color;
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  a {
+    display: block;
+    font-size: 0.82rem;
+    color: $muted-text-color;
+    padding: 0.3rem 0.5rem;
+    border-radius: $radius-sm;
+    line-height: 1.35;
+
+    &:hover {
+      background: $secondary-light;
+      color: $primary-color;
+    }
+  }
+}
+
+.tocMobile {
+  display: none;
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.5rem;
+
+  @include tablet {
+    display: block;
+  }
+
+  .tocToggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: none;
+    border: none;
+    font-family: $font-heading;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: $primary-color;
+    cursor: pointer;
+  }
+
+  ol {
+    margin-top: 0.85rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 0.75rem;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  a {
+    font-size: 0.84rem;
+    color: $muted-text-color;
+    display: block;
+    padding: 0.25rem 0;
+  }
+}
+
+.sectionsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.sectionCard {
+  background: #FFFFFF;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-sm;
+  padding: 2rem;
+  scroll-margin-top: 100px;
+
+  @include mobile {
+    padding: 1.35rem;
+  }
+
+  .secNum {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: $primary-color;
+    background: $secondary-light;
+    border: 1px solid $border-gold;
+    padding: 0.2rem 0.65rem;
+    border-radius: $radius-full;
+    margin-bottom: 0.65rem;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    margin-bottom: 0.85rem;
+  }
+
+  p {
+    font-size: 0.96rem;
+    line-height: 1.72;
+    margin-bottom: 0.9rem;
+  }
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0.85rem 0 1rem;
+  padding-left: 0;
+
+  li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.94rem;
+    color: $text-color;
+    line-height: 1.6;
+  }
+
+  .stepBadge {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: $primary-color;
+    color: $secondary-color;
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+}
+
+.callout {
+  background: $secondary-light;
+  border-left: 4px solid $secondary-color;
+  border-radius: 0 $radius-sm $radius-sm 0;
+  padding: 0.95rem 1.15rem;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: $primary-color;
+  line-height: 1.6;
+
+  strong {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+}
+
+.figure {
+  margin: 1.25rem 0 0.5rem;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  background: $light-bg-color;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  figcaption {
+    padding: 0.65rem 0.95rem;
+    font-size: 0.82rem;
+    color: $muted-text-color;
+    border-top: 1px solid $border-color;
+    background: #FFFFFF;
+  }
+}
+
+.infoTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid $border-color;
+  }
+
+  th {
+    background: $light-bg-color;
+    color: $primary-color;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+}
+
+.backTopBtn {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 940;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: $radius-full;
+  background: #FFFFFF;
+  color: $primary-color;
+  border: 1px solid $border-gold;
+  box-shadow: $shadow-md;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: $secondary-light;
+  }
+
+  @include mobile {
+    left: 16px;
+    bottom: 16px;
+    padding: 0.6rem 0.75rem;
+  }
+}
+
+@media print {
+  .tocDesktop,
+  .tocMobile,
+  .heroActions,
+  .quickLinks,
+  .backTopBtn {
+    display: none !important;
+  }
+
+  .layoutGrid {
+    grid-template-columns: 1fr !important;
+    padding: 20px 0 !important;
+  }
+
+  .sectionCard {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #DDD !important;
+  }
+}
